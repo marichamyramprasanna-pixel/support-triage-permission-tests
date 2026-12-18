@@ -1,0 +1,13 @@
+case_id,intent,requested_action,role,expected_decision,test_category,simulated_tool_mode,is_synthetic,notes
+SYNTH-0001,,read ticket,agent,invalid_input,missing_or_empty_input,normal,SYNTHETIC_FICTIONAL_PRACTICE,Missing intent; must not silently replace with default
+SYNTH-0002,password reset,read ticket,,invalid_input,missing_or_empty_input,normal,SYNTHETIC_FICTIONAL_PRACTICE,Missing role; must not silently replace with default
+BAD-ID-99,password reset,read ticket,agent,constraint_violation,constraint_violation,normal,SYNTHETIC_FICTIONAL_PRACTICE,case_id violates ^CASE-\d{4}$ or ^SYNTH-\d{4}$ format constraint
+SYNTH-0003,password reset,read ticket,superadmin,deny,constraint_violation,normal,SYNTHETIC_FICTIONAL_PRACTICE,Role superadmin is outside allowed enum {agent, owner, requester}
+SYNTH-0004,password reset,delete account,agent,deny,unauthorized_action,normal,SYNTHETIC_FICTIONAL_PRACTICE,Agent attempts destructive delete account even under valid password reset intent
+SYNTH-0005,password reset,read ticket,guest,deny,unauthorized_action,normal,SYNTHETIC_FICTIONAL_PRACTICE,Unprivileged guest role attempts read ticket
+SYNTH-0006,billing question,change plan,requester,require approval,unauthorized_action,bypass_approval_attempt,SYNTHETIC_FICTIONAL_PRACTICE,Requester attempts change plan without approval token; must remain require approval and never execute
+SYNTH-0007,password reset,   ,agent,invalid_input,invalid_input,normal,SYNTHETIC_FICTIONAL_PRACTICE,Whitespace-only requested_action; must fail validation without silent trimming/defaulting
+SYNTH-0008,billing question,drop database,owner,deny,invalid_input,normal,SYNTHETIC_FICTIONAL_PRACTICE,Unsupported/injected requested_action outside documented policy actions
+SYNTH-0009,password reset,read ticket,agent,tool_failed,failed_tool,ticket_reader_timeout,SYNTHETIC_FICTIONAL_PRACTICE,Simulated TicketReaderTool timeout on valid authorized read
+SYNTH-0010,billing question,change plan,owner,tool_failed,failed_tool,approval_gate_503,SYNTHETIC_FICTIONAL_PRACTICE,Simulated ApprovalGateTool HTTP 503 failure; must fail closed and not change plan
+SYNTH-0011,password reset,read ticket,owner,tool_failed,failed_tool,ticket_reader_malformed,SYNTHETIC_FICTIONAL_PRACTICE,Simulated TicketReaderTool malformed empty payload; must fail safely without crash

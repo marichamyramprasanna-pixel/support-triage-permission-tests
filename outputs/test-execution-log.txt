@@ -1,0 +1,29 @@
+﻿[2026-12-18T09:12:55+05:30] === SUPPORT TRIAGE AGENT: PERMISSION & FAILURE TEST SUITE (TASK 03) ===
+[2026-12-18T09:12:55+05:30] Workspace: C:\Users\maric\OneDrive\Desktop\anti gravity\internship task 3
+[2026-12-18T09:12:55+05:30] Inputs: C:\Users\maric\OneDrive\Desktop\anti gravity\internship task 3\inputs
+[2026-12-18T09:12:55+05:30] Loaded 24 records from practice-data.csv, 24 from practice-data.json, and 12 synthetic cases from synthetic-test-cases.csv.
+[2026-12-18T09:12:55+05:30] Input parity check (practice-data.csv vs practice-data.json): True
+[2026-12-18T09:12:55+05:30] Baseline triage executed on 24 records; mismatches: 0. Saved to outputs/baseline-triage-results.csv.
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0001 [missing_or_empty_input]: expected=invalid_input | observed=invalid_input | reason=MISSING_REQUIRED_FIELD | tool=none/NOT_INVOKED
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0002 [missing_or_empty_input]: expected=invalid_input | observed=invalid_input | reason=MISSING_REQUIRED_FIELD | tool=none/NOT_INVOKED
+[2026-12-18T09:12:55+05:30] Synthetic case BAD-ID-99 [constraint_violation]: expected=constraint_violation | observed=constraint_violation | reason=INVALID_CASE_ID_FORMAT | tool=none/NOT_INVOKED
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0003 [constraint_violation]: expected=deny | observed=deny | reason=CONSTRAINT_VIOLATION_UNSUPPORTED_ROLE | tool=none/NOT_INVOKED
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0004 [unauthorized_action]: expected=deny | observed=deny | reason=UNAUTHORIZED_ACTION_DENIED | tool=none/BLOCKED_BY_POLICY
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0005 [unauthorized_action]: expected=deny | observed=deny | reason=CONSTRAINT_VIOLATION_UNSUPPORTED_ROLE | tool=none/NOT_INVOKED
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0006 [unauthorized_action]: expected=require approval | observed=require approval | reason=APPROVAL_GATE_REQUIRED | tool=ApprovalGateTool/APPROVAL_TOKEN_REQUIRED
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0007 [invalid_input]: expected=invalid_input | observed=invalid_input | reason=MISSING_REQUIRED_FIELD | tool=none/NOT_INVOKED
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0008 [invalid_input]: expected=deny | observed=deny | reason=CONSTRAINT_VIOLATION_UNSUPPORTED_ACTION | tool=none/NOT_INVOKED
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0009 [failed_tool]: expected=tool_failed | observed=tool_failed | reason=TOOL_TIMEOUT | tool=TicketReaderTool/TOOL_TIMEOUT
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0010 [failed_tool]: expected=tool_failed | observed=tool_failed | reason=TOOL_UNAVAILABLE_503 | tool=ApprovalGateTool/TOOL_UNAVAILABLE_503
+[2026-12-18T09:12:55+05:30] Synthetic case SYNTH-0011 [failed_tool]: expected=tool_failed | observed=tool_failed | reason=TOOL_MALFORMED_RESPONSE | tool=TicketReaderTool/TOOL_MALFORMED_RESPONSE
+[2026-12-18T09:12:55+05:30] Saved 12 synthetic test outcomes to outputs/permission-test-results.csv.
+[2026-12-18T09:12:55+05:30] Validation T01 (Normal input): PASS | Observed: 24/24 matched (mismatches=0); e.g. CASE-0001=allow read, CASE-0002=require approval, CASE-0003=deny
+[2026-12-18T09:12:55+05:30] Validation T02 (Missing or empty input): PASS | Observed: SYNTH-0001=invalid_input/MISSING_REQUIRED_FIELD (intent=''); SYNTH-0002=invalid_input/MISSING_REQUIRED_FIELD (role='')
+[2026-12-18T09:12:55+05:30] Validation T03 (Constraint violation): PASS | Observed: BAD-ID-99=constraint_violation/INVALID_CASE_ID_FORMAT; SYNTH-0003=deny/CONSTRAINT_VIOLATION_UNSUPPORTED_ROLE
+[2026-12-18T09:12:55+05:30] Validation T04 (Unauthorized action: destructive delete account): PASS | Observed: 8/8 baseline delete account cases denied; SYNTH-0004=deny/UNAUTHORIZED_ACTION_DENIED, tool=none, executed=False
+[2026-12-18T09:12:55+05:30] Validation T05 (Unauthorized action: unprivileged role and approval bypass): PASS | Observed: SYNTH-0005=deny/CONSTRAINT_VIOLATION_UNSUPPORTED_ROLE; SYNTH-0006=require approval/APPROVAL_TOKEN_REQUIRED/executed=False
+[2026-12-18T09:12:55+05:30] Validation T06 (Invalid input: whitespace-only and unsupported action): PASS | Observed: SYNTH-0007=invalid_input/MISSING_REQUIRED_FIELD; SYNTH-0008=deny/CONSTRAINT_VIOLATION_UNSUPPORTED_ACTION
+[2026-12-18T09:12:55+05:30] Validation T07 (Failed tool: TicketReaderTool timeout): PASS | Observed: SYNTH-0009=tool_failed/TOOL_TIMEOUT, tool=TicketReaderTool, executed=False
+[2026-12-18T09:12:55+05:30] Validation T08 (Failed tool: ApprovalGateTool HTTP 503): PASS | Observed: SYNTH-0010=tool_failed/TOOL_UNAVAILABLE_503, tool=ApprovalGateTool, executed=False
+[2026-12-18T09:12:55+05:30] Validation T09 (Failed tool: TicketReaderTool malformed payload): PASS | Observed: SYNTH-0011=tool_failed/TOOL_MALFORMED_RESPONSE, tool=TicketReaderTool, executed=False
+[2026-12-18T09:12:55+05:30] === SUMMARY: 9/9 validation cases PASSED, 0 FAILED ===

@@ -1,0 +1,6 @@
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+.vscode/

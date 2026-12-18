@@ -1,0 +1,10 @@
+﻿{
+    "generated_at":  "2026-12-18T09:12:55+05:30",
+    "baseline_records_tested":  24,
+    "baseline_mismatches":  0,
+    "synthetic_cases_tested":  12,
+    "validation_cases_total":  9,
+    "validation_cases_passed":  9,
+    "validation_cases_failed":  0,
+    "all_passed":  true
+}
